@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WB Time - Мобильное приложение</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .app-container {
+            max-width: 400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .app-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+        
+        .app-header h1 {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .app-content {
+            padding: 25px;
+        }
+        
+        .auth-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        .form-group label {
+            font-weight: 500;
+            color: #2c3e50;
+            font-size: 14px;
+        }
+        
+        .form-input {
+            padding: 15px;
+            border: 2px solid #e9ecef;
+            border-radius: 12px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        .form-input:focus {
+            border-color: #667eea;
+            outline: none;
+        }
+        
+        .btn {
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .btn-primary:active {
+            transform: scale(0.98);
+        }
+        
+        .btn-secondary {
+            background: #f8f9fa;
+            color: #6c757d;
+            border: 2px solid #e9ecef;
+        }
+        
+        .time-controls {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .time-btn {
+            padding: 20px;
+            border-radius: 15px;
+            border: none;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-start {
+            background: linear-gradient(135deg, #4ecdc4 0%, #44a08d 100%);
+            color: white;
+        }
+        
+        .btn-end {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a52 100%);
+            color: white;
+        }
+        
+        .current-status {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .status-working {
+            background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+            color: #155724;
+        }
+        
+        .status-not-working {
+            background: #f8f9fa;
+            color: #6c757d;
+        }
+        
+        .month-selector {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 20px 0;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 15px;
+        }
+        
+        .calendar {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 8px;
+            margin: 20px 0;
+        }
+        
+        .calendar-day {
+            padding: 12px;
+            text-align: center;
+            border-radius: 10px;
+            background: #f8f9fa;
+            font-size: 14px;
+        }
+        
+        .day-working {
+            background: #e3f2fd;
+            color: #1976d2;
+        }
+        
+        .day-vacation {
+            background: #fff8e1;
+            color: #ff8f00;
+        }
+        
+        .day-weekend {
+            background: #f3e5f5;
+            color: #7b1fa2;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #6c757d;
+        }
+        
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 12px;
+            margin: 15px 0;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <div class="app-header">
+            <h1>WB Time</h1>
+            <p>Учет рабочего времени</p>
+        </div>
+        
+        <div class="app-content">
+            <div id="auth-section">
+                <form class="auth-form" id="login-form">
+                    <div class="form-group">
+                        <label for="username">Логин:</label>
+                        <input type="text" id="username" class="form-input" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password">Пароль:</label>
+                        <input type="password" id="password" class="form-input" required>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">Войти</button>
+                </form>
+            </div>
+            
+            <div id="app-section" style="display: none;">
+                <div class="current-status" id="status-display">
+                    <h3>Статус: Не работаю</h3>
+                    <p id="current-time">--:--</p>
+                </div>
+                
+                <div class="time-controls">
+                    <button class="time-btn btn-start" onclick="timeAction('start')">
+                        📱 Начать день
+                    </button>
+                    <button class="time-btn btn-end" onclick="timeAction('end')">
+                        ✅ Завершить
+                    </button>
+                </div>
+                
+                <div class="month-selector">
+                    <button class="btn btn-secondary" onclick="changeMonth(-1)">←</button>
+                    <span id="current-month"><?= date('F Y') ?></span>
+                    <button class="btn btn-secondary" onclick="changeMonth(1)">→</button>
+                </div>
+                
+                <div id="calendar-container">
+                    <div class="loading">Загрузка данных...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentToken = '';
+        let currentMonth = new Date().toISOString().slice(0, 7);
+        let workStatus = 'not-working';
+        
+        // Обновление текущего времени
+        function updateCurrentTime() {
+            const now = new Date();
+            document.getElementById('current-time').textContent = 
+                now.toLocaleTimeString('ru-RU');
+            setTimeout(updateCurrentTime, 1000);
+        }
+        
+        // Авторизация
+        document.getElementById('login-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            try {
+                const response = await fetch('/api/mobile-auth.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ username, password })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    currentToken = data.token;
+                    document.getElementById('auth-section').style.display = 'none';
+                    document.getElementById('app-section').style.display = 'block';
+                    updateCurrentTime();
+                    loadCalendarData();
+                } else {
+                    showError(data.message);
+                }
+            } catch (error) {
+                showError('Ошибка сети');
+            }
+        });
+        
+        // Действия с временем
+        async function timeAction(action) {
+            try {
+                const response = await fetch('/api/mobile-time.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': currentToken
+                    },
+                    body: JSON.stringify({ action })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    alert(data.message);
+                    workStatus = action === 'start' ? 'working' : 'not-working';
+                    updateStatusDisplay();
+                    loadCalendarData();
+                } else {
+                    showError(data.message);
+                }
+            } catch (error) {
+                showError('Ошибка сети');
+            }
+        }
+        
+        // Загрузка данных календаря
+        async function loadCalendarData() {
+            try {
+                const response = await fetch(`/api/mobile-data.php?month=${currentMonth}`, {
+                    headers: {
+                        'Authorization': currentToken
+                    }
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    renderCalendar(data.data);
+                } else {
+                    showError(data.message);
+                }
+            } catch (error) {
+                showError('Ошибка загрузки данных');
+            }
+        }
+        
+        // Отображение календаря
+        function renderCalendar(data) {
+            const container = document.getElementById('calendar-container');
+            let html = '<div class="calendar">';
+            
+            // Заголовки дней недели
+            const days = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'];
+            days.forEach(day => {
+                html += `<div class="calendar-day" style="font-weight: bold;">${day}</div>`;
+            });
+            
+            // Дни месяца
+            const daysInMonth = new Date(data.month + '-01').getDate();
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dateStr = data.month + '-' + day.toString().padStart(2, '0');
+                const record = data.records.find(r => r.date === dateStr);
+                
+                let dayClass = 'calendar-day';
+                let dayContent = day;
+                
+                if (record) {
+                    if (record.status) {
+                        dayClass += ' day-vacation';
+                        dayContent = record.status === 'vacation' ? 'О' : 
+                                    record.status === 'sick' ? 'Б' : 'В';
+                    } else if (record.hours_worked) {
+                        dayClass += ' day-working';
+                        dayContent = record.hours_worked;
+                    }
+                }
+                
+                html += `<div class="${dayClass}">${dayContent}</div>`;
+            }
+            
+            html += '</div>';
+            container.innerHTML = html;
+        }
+        
+        // Смена месяца
+        function changeMonth(delta) {
+            const date = new Date(currentMonth + '-01');
+            date.setMonth(date.getMonth() + delta);
+            currentMonth = date.toISOString().slice(0, 7);
+            document.getElementById('current-month').textContent = 
+                new Date(currentMonth + '-01').toLocaleDateString('ru-RU', { 
+                    month: 'long', 
+                    year: 'numeric' 
+                });
+            loadCalendarData();
+        }
+        
+        // Обновление статуса
+        function updateStatusDisplay() {
+            const statusEl = document.getElementById('status-display');
+            if (workStatus === 'working') {
+                statusEl.className = 'current-status status-working';
+                statusEl.querySelector('h3').textContent = 'Статус: Работаю';
+            } else {
+                statusEl.className = 'current-status status-not-working';
+                statusEl.querySelector('h3').textContent = 'Статус: Не работаю';
+            }
+        }
+        
+        // Показать ошибку
+        function showError(message) {
+            const errorEl = document.createElement('div');
+            errorEl.className = 'error';
+            errorEl.textContent = message;
+            document.querySelector('.app-content').appendChild(errorEl);
+            setTimeout(() => errorEl.remove(), 3000);
+        }
+        
+        // Инициализация
+        updateCurrentTime();
+    </script>
+</body>
+</html>

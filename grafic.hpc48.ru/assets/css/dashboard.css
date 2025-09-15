@@ -1,0 +1,816 @@
+/* css/dashboard.css */
+
+/* Стили для навигации по месяцам */
+.month-navigation {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.month-navigation h2 {
+    margin: 0;
+    min-width: 250px;
+    text-align: center;
+    color: #2c3e50;
+}
+
+.month-navigation .btn {
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+}
+
+.month-navigation .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.month-quick-select {
+    margin: 15px 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.month-quick-select label {
+    margin: 0;
+    font-weight: 500;
+    color: #2c3e50;
+}
+
+.month-quick-select .form-control {
+    width: 200px;
+    display: inline-block;
+}
+
+/* Стили для сегодняшнего дня */
+th.today {
+    position: relative;
+    background: linear-gradient(135deg, #ffeb3b 0%, #ffc107 100%) !important;
+    color: #333 !important;
+    font-weight: bold;
+}
+
+.today-indicator {
+    width: 8px;
+    height: 8px;
+    background: #e74c3c;
+    border-radius: 50%;
+    margin: 3px auto 0;
+}
+
+/* Адаптивность для навигации */
+@media (max-width: 768px) {
+    .month-navigation {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .month-navigation h2 {
+        font-size: 1.2rem;
+        min-width: auto;
+    }
+    
+    .month-quick-select {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .month-quick-select .form-control {
+        width: 100%;
+    }
+}
+
+/* Дополнительные стили для таблицы */
+.employees-table th {
+    position: relative;
+}
+
+.employees-table th .today-indicator {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+}
+
+/* Стили для редактирования легенды */
+.legend-section {
+    margin-bottom: 25px;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    border: 1px solid #e9ecef;
+}
+
+.legend-section h4 {
+    margin: 0 0 15px 0;
+    color: #2c3e50;
+    border-bottom: 2px solid #6632a8;
+    padding-bottom: 8px;
+}
+
+.legend-edit-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.legend-edit-item {
+    display: grid;
+    grid-template-columns: 50px 1fr 80px 60px;
+    gap: 10px;
+    align-items: center;
+    padding: 12px;
+    background: white;
+    border-radius: 8px;
+    border: 1px solid #dee2e6;
+    transition: all 0.3s ease;
+}
+
+.legend-edit-item.hidden {
+    opacity: 0.5;
+    transform: scale(0.95);
+}
+
+.system-item {
+    background: #fff3cd !important;
+    border: 1px solid #ffeaa7 !important;
+}
+
+.system-badge {
+    background: #fd7e14;
+    color: white;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.7rem;
+    font-weight: bold;
+}
+
+.system-item .key-input {
+    background-color: #f8f9fa;
+    cursor: not-allowed;
+}
+
+.color-picker {
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.key-input {
+    font-family: monospace;
+    text-transform: lowercase;
+    font-size: 0.9rem;
+}
+
+.key-input:disabled {
+    background-color: #f8f9fa;
+    color: #6c757d;
+}
+
+.btn-sm {
+    padding: 5px 10px;
+    font-size: 12px;
+}
+
+.form-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    padding-top: 15px;
+    border-top: 1px solid #eee;
+}
+
+/* Валидация */
+.key-input:invalid {
+    border-color: #dc3545;
+}
+
+.key-input:valid {
+    border-color: #28a745;
+}
+
+/* Анимации */
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slideOut {
+    from {
+        transform: translateX(0);
+        opacity: 1;
+    }
+    to {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+}
+
+.fixed-notification {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    border: none;
+    border-radius: 8px;
+}
+
+.notification-content {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.fa-spinner {
+    animation: fa-spin 1s infinite linear;
+}
+
+@keyframes fa-spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Стили для Drag & Drop */
+.drag-mode-active .day-cell {
+    cursor: grab;
+}
+
+.drag-mode-active .day-cell:hover {
+    background-color: rgba(102, 50, 168, 0.1) !important;
+    border: 2px dashed #6632a8 !important;
+}
+
+.drag-item {
+    padding: 10px 15px;
+    margin: 5px;
+    background: white;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    cursor: grab;
+    transition: all 0.3s ease;
+}
+
+.drag-item:hover {
+    transform: scale(1.05);
+    border-color: #6632a8;
+}
+
+.drag-over {
+    background-color: #e8f5e8 !important;
+    border: 2px solid #28a745 !important;
+    transform: scale(1.1);
+}
+
+.drag-ghost {
+    opacity: 0.7;
+    transform: rotate(5deg);
+}
+
+.day-cell {
+    transition: all 0.3s ease;
+    transition-property: background-color, transform, border-color;
+}
+
+.cell-updating {
+    animation: pulse 0.5s ease-in-out;
+}
+
+/* css/dashboard.css - продолжение */
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+/* Стили для перетаскивания между ячейками */
+.day-cell[draggable="true"] {
+    cursor: grab;
+}
+
+.day-cell[draggable="true"]:active {
+    cursor: grabbing;
+}
+
+.drag-over-cell {
+    background-color: #e8f5e8 !important;
+    border: 2px solid #28a745 !important;
+    transform: scale(1.05);
+}
+
+.cell-drag-source {
+    opacity: 0.6;
+    border: 2px dashed #6632a8 !important;
+}
+
+/* Индикатор копирования/перемещения */
+.drag-copy-mode .day-cell {
+    border: 1px dotted #17a2b8;
+}
+
+.drag-move-mode .day-cell {
+    border: 1px dotted #dc3545;
+}
+
+/* Стили для контейнера перетаскивания */
+#drag-container {
+    position: fixed;
+    top: 100px;
+    right: 20px;
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.15);
+    z-index: 10000;
+    min-width: 200px;
+    max-width: 250px;
+}
+
+#drag-container h5 {
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-size: 14px;
+    color: #2c3e50;
+}
+
+#drag-help {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: white;
+    padding: 10px;
+    border-radius: 5px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    z-index: 10001;
+    font-size: 12px;
+    color: #666;
+    max-width: 250px;
+}
+
+#drag-help strong {
+    display: block;
+    margin-bottom: 5px;
+    color: #2c3e50;
+}
+
+/* Стили для статистических карточек */
+.stats-grid {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    flex: 1;
+    min-width: 200px;
+    padding: 20px;
+    border-radius: 10px;
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+}
+
+.stat-icon {
+    font-size: 2rem;
+    opacity: 0.8;
+}
+
+.stat-info h3 {
+    margin: 0 0 5px 0;
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+.stat-info p {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.bg-purple { background: linear-gradient(135deg, #6c5ce7, #a29bfe); }
+.bg-green { background: linear-gradient(135deg, #00b894, #55efc4); }
+.bg-blue { background: linear-gradient(135deg, #0984e3, #74b9ff); }
+.bg-orange { background: linear-gradient(135deg, #e17055, #fab1a0); }
+
+/* Адаптивность для статистических карточек */
+@media (max-width: 768px) {
+    .stats-grid {
+        flex-direction: column;
+    }
+    
+    .stat-card {
+        min-width: 100%;
+    }
+}
+
+/* Стили для модального окна */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 10002;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5);
+}
+
+.modal-dialog {
+    position: relative;
+    margin: 5% auto;
+    width: 90%;
+    max-width: 500px;
+}
+
+.modal-content {
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.2);
+}
+
+.modal-header {
+    padding: 20px;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-header h5 {
+    margin: 0;
+    color: #2c3e50;
+}
+
+.close {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: #999;
+}
+
+.close:hover {
+    color: #333;
+}
+
+.modal-body {
+    padding: 20px;
+}
+
+.modal-footer {
+    padding: 20px;
+    border-top: 1px solid #eee;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.day-type-selector {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.day-type-selector label {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.day-type-selector label:hover {
+    background-color: #f8f9fa;
+}
+
+.day-type-selector input[type="radio"] {
+    margin-right: 8px;
+}
+
+/* Стили для таблицы */
+.monthly-table-container {
+    overflow-x: auto;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    border: 1px solid #dee2e6;
+}
+
+.monthly-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 800px;
+}
+
+.monthly-table th,
+.monthly-table td {
+    padding: 10px;
+    text-align: center;
+    border: 1px solid #dee2e6;
+}
+
+.monthly-table th {
+    background-color: #f8f9fa;
+    font-weight: 600;
+    color: #2c3e50;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.monthly-table th.weekend {
+    background-color: #fff0f0;
+    color: #dc3545;
+}
+
+.monthly-table th.today {
+    background: linear-gradient(135deg, #ffeb3b 0%, #ffc107 100%);
+    color: #333;
+}
+
+.employee-name-cell {
+    text-align: left;
+    min-width: 200px;
+}
+
+.employee-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.employee-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #6632a8, #8e44ad);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.employee-position {
+    color: #6c757d;
+    font-size: 0.9rem;
+    min-width: 150px;
+}
+
+.day-cell {
+    min-width: 50px;
+    height: 50px;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.day-cell:hover {
+    transform: scale(1.05);
+    z-index: 5;
+}
+
+.cell-tooltip {
+    display: none;
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #333;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    white-space: nowrap;
+    z-index: 20;
+}
+
+.day-cell:hover .cell-tooltip {
+    display: block;
+}
+
+.cell-tooltip::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border-width: 5px;
+    border-style: solid;
+    border-color: #333 transparent transparent transparent;
+}
+
+.total-cell {
+    background-color: #f8f9fa;
+    font-weight: 600;
+}
+
+.total-cell small {
+    display: block;
+    font-size: 0.8rem;
+    color: #6c757d;
+}
+
+/* Анимации для ячеек */
+@keyframes highlight {
+    0% { background-color: #ffffcc; }
+    100% { background-color: inherit; }
+}
+
+.cell-highlight {
+    animation: highlight 1s ease;
+}
+/* Анимации */
+.monthly-table-container {
+    transition: all 0.3s ease;
+}
+
+.scroll-indicator {
+    transition: opacity 0.3s ease;
+}
+
+/* Плавное изменение размера при переключении режима */
+.monthly-table th,
+.monthly-table td,
+.day-cell {
+    transition: all 0.3s ease;
+}
+/* Добавьте в dashboard.css */
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+.modal-dialog {
+    position: relative;
+    margin: 10% auto;
+    width: 90%;
+    max-width: 500px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+}
+
+.modal-content {
+    padding: 0;
+}
+
+.modal-header {
+    padding: 15px 20px;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-header h5 {
+    margin: 0;
+    color: #2c3e50;
+}
+
+.modal-body {
+    padding: 20px;
+}
+
+.modal-footer {
+    padding: 15px 20px;
+    border-top: 1px solid #eee;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.close {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: #999;
+}
+
+.close:hover {
+    color: #333;
+}
+
+.day-type-selector {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.day-type-selector label {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.day-type-selector label:hover {
+    background-color: #f8f9fa;
+}
+
+.day-type-selector input[type="radio"] {
+    margin-right: 8px;
+}
+
+/* Подсветка различий между таблицами */
+
+
+
+
+/* красное пунктирное выделение ячейки с расхождением */
+
+/* ======== Подсветка различий между таблицами ======== */
+.day-cell.highlight-diff {
+  border-bottom: 3px dashed #dc3545 !important;
+  background-color: inherit !important; /* сохраняем цвет фона от статуса/места */
+  outline: none !important;
+}
+
+.day-cell.highlight-diff:hover {
+  box-shadow: 0 2px 0 0 #dc3545 inset;
+}
+
+/* Стили для уволенных сотрудников */
+.dismissed-employee {
+    opacity: 0.7;
+    background-color: #f8f9fa;
+}
+
+.dismissed-employee .day-cell {
+    opacity: 0.6;
+}
+
+.dismissed-employee:hover {
+    opacity: 0.9;
+}
+
+/* Стили для чекбокса */
+.form-check {
+    display: flex;
+    align-items: center;
+    margin: 0 15px;
+}
+
+.form-check-input {
+    margin-right: 8px;
+}
+
+.form-check-label {
+    margin: 0;
+    font-size: 14px;
+    color: #6c757d;
+    cursor: pointer;
+}
+
+.form-check-input:checked ~ .form-check-label {
+    color: #495057;
+    font-weight: 500;
+}
+
+/* Стили для дополнительного места работы */
+#additionalWorkGroup {
+    border: 1px solid #e9ecef;
+    border-radius: 6px;
+    background-color: #f8f9fa;
+    transition: all 0.3s ease;
+}
+
+#additionalWorkGroup .form-group {
+    margin-bottom: 15px;
+}
+
+#additionalWorkGroup .form-group:last-child {
+    margin-bottom: 0;
+}

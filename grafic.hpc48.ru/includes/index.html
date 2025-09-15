@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Чат поддержки</title>
+    <link rel="stylesheet" href="chat.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+
+        .features {
+            padding: 40px;
+            background: #f8fafc;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .feature-card h3 {
+            color: #4f46e5;
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+
+        .feature-card p {
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        .setup {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            margin-top: 30px;
+        }
+
+        .setup h2 {
+            color: #4f46e5;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 1.8rem;
+        }
+
+        .code-block {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 25px;
+            border-radius: 10px;
+            overflow-x: auto;
+            margin: 20px 0;
+            font-family: 'Monaco', 'Menlo', monospace;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .code-comment {
+            color: #94a3b8;
+            font-style: italic;
+        }
+
+        .code-keyword {
+            color: #f472b6;
+        }
+
+        .code-string {
+            color: #86efac;
+        }
+
+        .code-number {
+            color: #93c5fd;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-block;
+            text-decoration: none;
+            box-shadow: 0 5px 15px rgba(79, 70, 229, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(79, 70, 229, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn-container {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .footer {
+            background: #1e293b;
+            color: #94a3b8;
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .header p {
+                font-size: 1rem;
+            }
+            
+            .features {
+                padding: 20px;
+            }
+            
+            .features-grid {
+                gap: 20px;
+            }
+            
+            .setup {
+                padding: 20px;
+            }
+            
+            .code-block {
+                padding: 15px;
+                font-size: 0.8rem;
+            }
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #10b981;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .notification.error {
+            background: #ef4444;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>💬 Чат поддержки</h1>
+            <p>Мощное и современное решение для общения в реальном времени</p>
+            <div class="btn-container">
+                <button class="btn" onclick="initDemoChat()">Запустить демо-чат</button>
+            </div>
+        </div>
+
+        <div class="features">
+            <div class="features-grid">
+                <div class="feature-card">
+                    <span class="feature-icon">🚀</span>
+                    <h3>Мгновенные сообщения</h3>
+                    <p>Общайтесь в реальном времени с минимальной задержкой благодаря WebSocket соединению</p>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">👥</span>
+                    <h3>Список онлайн</h3>
+                    <p>Видите, кто сейчас онлайн и активно участвует в обсуждении</p>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">🎨</span>
+                    <h3>Форматирование</h3>
+                    <p>Поддержка эмодзи, изображений и форматирования кода в сообщениях</p>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">⚡</span>
+                    <h3>Высокая скорость</h3>
+                    <p>Оптимизированный код обеспечивает плавную работу даже на слабых устройствах</p>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">🔒</span>
+                    <h3>Безопасность</h3>
+                    <p>Валидация данных и защита от XSS атак</p>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">📱</span>
+                    <h3>Адаптивность</h3>
+                    <p>Идеально работает на всех устройствах и размерах экранов</p>
+                </div>
+            </div>
+
+            <div class="setup">
+                <h2>Быстрый старт</h2>
+                <p>Подключите чат к вашему проекту всего в несколько строк кода:</p>
+                
+                <div class="code-block">
+                    <span class="code-comment">// Инициализация чата</span><br>
+                    <span class="code-keyword">const</span> chatWidget = <span class="code-keyword">new</span> ChatWidget({<br>
+                    &nbsp;&nbsp;serverUrl: <span class="code-string">'ws://your-server.com:3000'</span>,<br>
+                    &nbsp;&nbsp;userId: <span class="code-string">'unique-user-id'</span>,<br>
+                    &nbsp;&nbsp;userName: <span class="code-string">'Имя пользователя'</span>,<br>
+                    &nbsp;&nbsp;userPosition: <span class="code-string">'Должность'</span>,<br>
+                    &nbsp;&nbsp;autoConnect: <span class="code-keyword">true</span><br>
+                    });
+                </div>
+
+                <p>Или используйте глобальную функцию:</p>
+                
+                <div class="code-block">
+                    <span class="code-comment">// Глобальная инициализация</span><br>
+                    window.chatWidgetConfig = {<br>
+                    &nbsp;&nbsp;serverUrl: <span class="code-string">'ws://localhost:3000'</span>,<br>
+                    &nbsp;&nbsp;userName: <span class="code-string">'Гость'</span><br>
+                    };<br><br>
+                    <span class="code-comment">// Чат автоматически инициализируется при загрузке страницы</span>
+                </div>
+
+                <div class="btn-container">
+                    <a href="https://github.com/your-username/chat-widget" class="btn" target="_blank">
+                        📚 Документация
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>© 2024 Чат поддержки. Все права защищены.</p>
+            <p>Версия 1.0.0 | Лицензия MIT</p>
+        </div>
+    </div>
+
+    <script src="chat.js"></script>
+    <script>
+        // Демо-конфигурация
+        function initDemoChat() {
+            const randomNames = ['Алексей', 'Мария', 'Иван', 'Елена', 'Дмитрий', 'Ольга', 'Сергей', 'Анна'];
+            const randomPositions = ['Разработчик', 'Дизайнер', 'Менеджер', 'Аналитик', 'Тестировщик'];
+            
+            const randomName = randomNames[Math.floor(Math.random() * randomNames.length)];
+            const randomPosition = randomPositions[Math.floor(Math.random() * randomPositions.length)];
+            
+            window.initChatWidget({
+                serverUrl: 'ws://localhost:3000',
+                userId: 'demo-user-' + Math.random().toString(36).substr(2, 5),
+                userName: randomName,
+                userPosition: randomPosition,
+                debug: true
+            });
+            
+            showNotification('Демо-чат запущен! Откройте несколько вкладок для тестирования.');
+        }
+
+        function showNotification(message, isError = false) {
+            const notification = document.createElement('div');
+            notification.className = `notification ${isError ? 'error' : ''}`;
+            notification.textContent = message;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.classList.add('show');
+            }, 100);
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+                setTimeout(() => {
+                    notification.remove();
+                }, 300);
+            }, 3000);
+        }
+
+        // Автоматическая инициализация сервера для демо
+        document.addEventListener('DOMContentLoaded', function() {
+            showNotification('Для полного демо запустите сервер: node server.js');
+            
+            // Попытка автоматического подключения к локальному серверу
+            setTimeout(() => {
+                try {
+                    const testSocket = new WebSocket('ws://localhost:3000');
+                    testSocket.onopen = () => {
+                        showNotification('Сервер чата доступен!');
+                        testSocket.close();
+                    };
+                    testSocket.onerror = () => {
+                        showNotification('Сервер не запущен. Запустите server.js для полного функционала', true);
+                    };
+                } catch (error) {
+                    console.log('WebSocket not available');
+                }
+            }, 1000);
+        });
+    </script>
+</body>
+</html>

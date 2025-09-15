@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Тест чата</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            padding: 20px;
+        }
+        #chat-container {
+            width: 400px;
+            margin: 0 auto;
+            background: white;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            padding: 10px;
+        }
+        #chat-messages {
+            height: 250px;
+            overflow-y: auto;
+            border: 1px solid #ddd;
+            padding: 5px;
+            margin-bottom: 10px;
+            background: #fafafa;
+        }
+        .chat-message {
+            margin-bottom: 8px;
+            padding: 4px;
+            border-bottom: 1px dotted #ccc;
+        }
+        .chat-message strong {
+            color: #2a5885;
+        }
+        .chat-time {
+            font-size: 10px;
+            color: #888;
+        }
+        #chat-form {
+            display: flex;
+            gap: 5px;
+        }
+        #chat-input {
+            flex: 1;
+            padding: 5px;
+        }
+        #chat-online-users {
+            margin-top: 10px;
+            padding-left: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div id="chat-container">
+        <h3>Чат WB Time</h3>
+
+        <div id="chat-messages">Загрузка сообщений...</div>
+
+        <form id="chat-form">
+            <input type="text" id="chat-input" placeholder="Введите сообщение..." required>
+            <button type="submit">Отправить</button>
+        </form>
+
+        <div>
+            👥 Онлайн:
+            <ul id="chat-online-users"></ul>
+        </div>
+    </div>
+
+    <script src="includes/chat.js"></script>
+</body>
+</html>
